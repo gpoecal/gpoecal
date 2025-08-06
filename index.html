@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>보안 접근</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      margin-top: 100px;
+    }
+    input {
+      padding: 10px;
+      font-size: 16px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      margin-left: 10px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h2>비밀번호를 입력하세요</h2>
+  <input type="password" id="pw" placeholder="비밀번호">
+  <button onclick="checkPassword()">확인</button>
+  <p id="msg" style="color: red;"></p>
+
+  <script>
+    function checkPassword() {
+      const pw = document.getElementById("pw").value;
+      const correct = "gimpo111";  // ✅ 원하는 비밀번호로 바꾸세요
+      const redirect = "https://docs.google.com/spreadsheets/d/1CsAqTTrR-pbaUnTeQkgS0q4R-UZWoPPzZ4n5VGL5v3o/edit?pli=1&gid=523454519#gid=523454519";  // ✅ 구글 시트 주소로 바꾸세요
+
+      if (pw === correct) {
+        window.location.href = redirect;
+      } else {
+        document.getElementById("msg").textContent = "비밀번호가 틀렸습니다.";
+      }
+    }
+  </script>
+</body>
+</html>
